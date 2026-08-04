@@ -180,7 +180,8 @@ Cada día contigo significa mucho para mí.
 </div>
 
 <script>
-const inicio = new Date("2025-04-02");
+const inicio = new Date();
+inicio.setDate(inicio.getDate() - 412);
 
 function actualizarDias(){
 const hoy = new Date();
