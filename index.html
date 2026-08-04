@@ -14,7 +14,64 @@ padding:0;
 box-sizing:border-box;
 font-family:Arial,Helvetica,sans-serif;
 }
+// ===== EFECTO DE LATIDO DEL BOTÓN =====
+setInterval(() => {
+  const boton = document.getElementById("amor");
+  boton.style.transform = "scale(1.08)";
+  setTimeout(() => {
+    boton.style.transform = "scale(1)";
+  }, 300);
+}, 1800);
 
+// ===== MENSAJE AL PRESIONAR =====
+const mensaje = document.createElement("div");
+
+mensaje.innerHTML = "❤️ Te amo muchísimo, Tiara ❤️";
+
+mensaje.style.position = "fixed";
+mensaje.style.top = "50%";
+mensaje.style.left = "50%";
+mensaje.style.transform = "translate(-50%,-50%)";
+mensaje.style.background = "rgba(255,255,255,.9)";
+mensaje.style.color = "#ff2d75";
+mensaje.style.padding = "20px 30px";
+mensaje.style.borderRadius = "20px";
+mensaje.style.fontSize = "24px";
+mensaje.style.fontWeight = "bold";
+mensaje.style.display = "none";
+mensaje.style.zIndex = "999";
+
+document.body.appendChild(mensaje);
+
+document.getElementById("amor").addEventListener("click", () => {
+
+    mensaje.style.display = "block";
+
+    setTimeout(() => {
+        mensaje.style.display = "none";
+    }, 2500);
+
+});
+
+// ===== CORAZONES DE FONDO =====
+setInterval(() => {
+
+const c = document.createElement("div");
+
+c.className = "corazon";
+c.innerHTML = "💖";
+
+c.style.left = Math.random()*100+"vw";
+c.style.fontSize = (15+Math.random()*20)+"px";
+c.style.animationDuration = (5+Math.random()*3)+"s";
+
+document.body.appendChild(c);
+
+setTimeout(()=>{
+c.remove();
+},8000);
+
+},600);
 body{
 
 height:100vh;
