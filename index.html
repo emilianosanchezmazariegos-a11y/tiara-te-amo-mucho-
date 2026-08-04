@@ -237,4 +237,62 @@ Hecho con todo mi corazón para Tiara ❤️
 
 </footer>
 
-</div>
+</div> 
+<script>
+
+// ---------- CONTADOR ----------
+const inicio = new Date();
+inicio.setDate(inicio.getDate() - 412);
+
+function actualizarDias(){
+
+const hoy = new Date();
+
+const dias = Math.floor((hoy - inicio)/(1000*60*60*24));
+
+document.getElementById("contador").innerHTML =
+"💞 Llevamos <b>"+dias+"</b> días juntos 💞";
+
+}
+
+actualizarDias();
+
+// ---------- BOTÓN ----------
+document.getElementById("amor").addEventListener("click",function(){
+
+for(let i=0;i<180;i++){
+
+setTimeout(crearCorazon,i*20);
+
+}
+
+});
+
+function crearCorazon(){
+
+const c=document.createElement("div");
+
+c.className="corazon";
+
+c.innerHTML="❤️";
+
+c.style.left=Math.random()*100+"vw";
+
+c.style.fontSize=(18+Math.random()*35)+"px";
+
+c.style.animationDuration=(3+Math.random()*3)+"s";
+
+document.body.appendChild(c);
+
+setTimeout(()=>{
+
+c.remove();
+
+},6000);
+
+}
+
+</script>
+
+</body>
+</html>
